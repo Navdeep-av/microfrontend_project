@@ -1,0 +1,21 @@
+/**
+ * @param {string} s
+ * @param {string} p
+ * @return {boolean}
+ */
+var isMatch = function (str, pattern) {
+  for (let i = 0; i <= str.length; i++) {
+    if (str[i] === pattern[i] || pattern[i] === ".") {
+      continue;
+    } else if (pattern[i] === "*") {
+      if (str[i] === pattern[i - 1] || pattern[i - 1] === ".") {
+        continue;
+      } else {
+        return false;
+      }
+    } else {
+      return false;
+    }
+  }
+  return true;
+};

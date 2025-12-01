@@ -1,0 +1,23 @@
+{
+  "name": "microfrontend",
+  "version": "1.0.0",
+  "description": "Micro frontend project with Zustand state management",
+  "main": "server.js",
+  "scripts": {
+    "install:all": "npm install && npm install --workspaces",
+    "dev": "concurrently \"cd shell && npm run dev\" \"cd todo-app && npm run dev\" \"cd wishlist-app && npm run dev\"",
+    "build:all": "npm run build --workspaces",
+    "preview": "npm run preview --workspaces"
+  },
+  "workspaces": [
+    "shell",
+    "todo-app",
+    "wishlist-app"
+  ],
+  "dependencies": {
+    "zustand": "^4.5.7"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

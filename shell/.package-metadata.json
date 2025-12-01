@@ -1,0 +1,6 @@
+{
+  "name": "shell-app",
+  "displayName": "Micro Frontend Shell Application",
+  "description": "Host application for micro frontend architecture",
+  "keywords": ["microfrontend", "module-federation", "vite", "react"]
+}
