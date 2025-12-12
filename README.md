@@ -15,17 +15,20 @@ microfrontend/
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Node.js (v14 or higher)
 - npm or yarn
 
 ### Installation
 
 1. **Install all dependencies:**
+
    ```bash
    npm run install:all
    ```
 
    Or manually install each app:
+
    ```bash
    npm install
    cd shell && npm install
@@ -55,6 +58,7 @@ cd shell && npm run dev
 ```
 
 Then open your browser and navigate to:
+
 - **Shell App**: http://localhost:5175
 
 ## 🏗️ Architecture Overview
@@ -64,11 +68,13 @@ Then open your browser and navigate to:
 This project uses `@originjs/vite-plugin-federation` for module federation:
 
 - **Shell App**: Host application that loads remote modules
+
   - Loads TodoApp from `http://localhost:5173`
   - Loads WishlistApp from `http://localhost:5174`
   - Provides shared dependencies (React, React-DOM)
 
 - **Todo App**: Remote module that exposes `./App`
+
   - Runs on port 5173
   - Fully functional todo list with add, delete, and toggle features
 
@@ -79,12 +85,14 @@ This project uses `@originjs/vite-plugin-federation` for module federation:
 ### Key Features
 
 #### Shell App
+
 - Tab-based navigation between micro frontends
 - Lazy loading of remote components
 - Shared React and React-DOM dependencies
 - Modern gradient header with navigation buttons
 
 #### Todo App
+
 - ✓ Add new todos
 - ✓ Mark todos as complete/incomplete
 - ✓ Delete todos
@@ -92,6 +100,7 @@ This project uses `@originjs/vite-plugin-federation` for module federation:
 - ✓ Enter key support for quick entry
 
 #### Wishlist App
+
 - ⭐ Add wishlist items with prices
 - ⭐ Set priority levels (High, Medium, Low)
 - ⭐ Update priorities dynamically
@@ -139,6 +148,7 @@ You can modify these in respective `vite.config.js` files.
 ## 🎨 Styling
 
 All apps use plain CSS with:
+
 - Modern gradient designs
 - Responsive layouts
 - Smooth transitions and hover effects
@@ -163,15 +173,18 @@ All apps use plain CSS with:
 ## 🐛 Troubleshooting
 
 ### Remote modules not loading
+
 - Ensure all three dev servers are running on their respective ports
 - Check browser console for CORS errors
 - Verify the remote URLs in `shell/vite.config.js`
 
 ### Port conflicts
+
 - Change port numbers in `vite.config.js` of each app
 - Update corresponding remote URLs in shell's config
 
 ### Dependency issues
+
 - Delete `node_modules` and `package-lock.json`
 - Run `npm run install:all` again
 

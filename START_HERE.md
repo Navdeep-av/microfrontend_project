@@ -16,12 +16,14 @@ npm run install:all
 ```
 
 **What this does:**
+
 - Installs all dependencies for the root project
 - Installs dependencies for shell app
 - Installs dependencies for todo app
 - Installs dependencies for wishlist app
 
 **What to expect:**
+
 - Takes about 2-5 minutes
 - Downloads packages from npm
 - Creates `node_modules` folders
@@ -38,18 +40,20 @@ npm run dev
 ```
 
 **What this does:**
+
 - Starts shell app on port 5175
 - Starts todo app on port 5173
 - Starts wishlist app on port 5174
 - All three run simultaneously
 
 **What you'll see:**
+
 ```
 > shell dev
 > vite
 
   ➜  Local:   http://localhost:5175/
-  
+
 > todo-app dev
 > vite
 
@@ -72,6 +76,7 @@ http://localhost:5175
 ```
 
 **You should see:**
+
 ```
 ┌─────────────────────────────────────────┐
 │  Micro Frontend Application              │
@@ -89,6 +94,7 @@ http://localhost:5175
 ## ✨ Test It Out
 
 ### Try the Todo App
+
 1. Click **📝 Todo App** tab
 2. You should see a to-do list
 3. Type something in the input box
@@ -96,12 +102,14 @@ http://localhost:5175
 5. Your todo appears in the list!
 
 **Features to try:**
+
 - ✓ Add a new todo - Type and press Enter
 - ✓ Complete a todo - Click the checkbox
 - ✓ Delete a todo - Click the trash icon
 - ✓ Watch stats update - Total, Completed, Pending counts
 
 ### Try the Wishlist App
+
 1. Click **⭐ Wishlist App** tab
 2. You should see a wishlist form
 3. Type an item name (e.g., "MacBook Pro")
@@ -110,6 +118,7 @@ http://localhost:5175
 6. Click "Add Item"
 
 **Features to try:**
+
 - ⭐ Add items with prices
 - ⭐ Set priorities - Change from dropdown
 - ⭐ Watch total price update - It adds up!
@@ -142,16 +151,16 @@ Your Micro Frontend Project:
 
 All documentation is in the root folder. Here's what's available:
 
-| File | What It Is | Read When |
-|------|-----------|-----------|
-| **QUICK_START.md** | Fast setup guide | You want quick answers |
-| **README.md** | Full documentation | You want complete info |
-| **ARCHITECTURE.md** | How it works | You want to understand |
-| **DEPLOYMENT.md** | Go to production | You're ready to deploy |
-| **TROUBLESHOOTING.md** | Fix problems | Something isn't working |
-| **SETUP_SUMMARY.md** | What was created | You want an overview |
-| **INDEX.md** | Navigation guide | You want a map |
-| **This file** | Start here | You're beginning |
+| File                   | What It Is         | Read When               |
+| ---------------------- | ------------------ | ----------------------- |
+| **QUICK_START.md**     | Fast setup guide   | You want quick answers  |
+| **README.md**          | Full documentation | You want complete info  |
+| **ARCHITECTURE.md**    | How it works       | You want to understand  |
+| **DEPLOYMENT.md**      | Go to production   | You're ready to deploy  |
+| **TROUBLESHOOTING.md** | Fix problems       | Something isn't working |
+| **SETUP_SUMMARY.md**   | What was created   | You want an overview    |
+| **INDEX.md**           | Navigation guide   | You want a map          |
+| **This file**          | Start here         | You're beginning        |
 
 ---
 
@@ -168,6 +177,7 @@ All documentation is in the root folder. Here's what's available:
 ## 💻 Common Commands
 
 ### Manage All Apps
+
 ```bash
 npm run install:all        # Install all dependencies
 npm run dev               # Start all 3 apps
@@ -175,6 +185,7 @@ npm run build:all         # Build for production
 ```
 
 ### Individual Apps
+
 ```bash
 cd shell && npm run dev    # Run only shell
 cd todo-app && npm run dev # Run only todo
@@ -202,20 +213,24 @@ cd wishlist-app && npm run dev # Run only wishlist
 ### Quick Fixes
 
 **Error: "Cannot find module"**
+
 ```bash
 npm run install:all
 npm run dev
 ```
 
 **Error: "Port already in use"**
+
 - Close other applications using those ports
 - Or change port in vite.config.js
 
 **Blank page in browser**
+
 - Press Ctrl+Shift+R (hard refresh)
 - Check console (F12 → Console tab)
 
 **Modules won't load**
+
 - Make sure all 3 servers are running
 - Wait a few seconds for initial load
 - Check browser console for errors
@@ -227,17 +242,20 @@ npm run dev
 ## 📖 Learning Path
 
 ### Beginner (Just want to use it)
+
 1. Run the commands above ✓
 2. Try the apps
 3. That's it!
 
 ### Intermediate (Want to understand)
+
 1. Run the commands above ✓
 2. Read [README.md](README.md)
 3. Check [QUICK_START.md](QUICK_START.md)
 4. Look at the code in `src/` folders
 
 ### Advanced (Want to customize)
+
 1. Do beginner steps first
 2. Read [ARCHITECTURE.md](ARCHITECTURE.md)
 3. Edit the code in `src/App.jsx` files
@@ -309,11 +327,13 @@ You now have a working micro frontend application with:
 ## 🚀 Next Steps
 
 1. **Right now:**
+
    - Run `npm run install:all`
    - Run `npm run dev`
    - Open http://localhost:5175
 
 2. **In the next 10 minutes:**
+
    - Test both apps
    - Try adding/deleting items
    - Click between tabs
@@ -337,13 +357,13 @@ You now have a working micro frontend application with:
 
 ## 📞 Need Help?
 
-| Issue | Solution |
-|-------|----------|
-| Won't start | Run `npm run install:all` first |
-| Module errors | Ensure all 3 servers are running |
-| Port conflicts | Kill other apps using those ports |
-| Blank page | Hard refresh (Ctrl+Shift+R) |
-| Other issues | Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
+| Issue          | Solution                                       |
+| -------------- | ---------------------------------------------- |
+| Won't start    | Run `npm run install:all` first                |
+| Module errors  | Ensure all 3 servers are running               |
+| Port conflicts | Kill other apps using those ports              |
+| Blank page     | Hard refresh (Ctrl+Shift+R)                    |
+| Other issues   | Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
 
 ---
 
@@ -369,6 +389,6 @@ Happy coding! 🚀
 
 ---
 
-*Created: November 29, 2025*
-*Status: ✅ Ready to Use*
-*Version: 1.0 Complete*
+_Created: November 29, 2025_
+_Status: ✅ Ready to Use_
+_Version: 1.0 Complete_

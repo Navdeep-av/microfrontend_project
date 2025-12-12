@@ -5,11 +5,13 @@ This guide covers deploying the micro frontend architecture to production.
 ## 📦 Build Process
 
 ### Building All Apps
+
 ```bash
 npm run build:all
 ```
 
 This will create `dist/` directories in each app:
+
 - `shell/dist/` - Shell application
 - `todo-app/dist/` - Todo micro frontend
 - `wishlist-app/dist/` - Wishlist micro frontend
@@ -28,6 +30,7 @@ server_root/
 ```
 
 **Update remote URLs in shell/vite.config.js:**
+
 ```javascript
 remotes: {
   todoApp: 'https://yourdomain.com/todo-app/assets/remoteEntry.js',
@@ -46,6 +49,7 @@ Wishlist Server:   https://wishlist.yourdomain.com
 ```
 
 **Update remote URLs in shell/vite.config.js:**
+
 ```javascript
 remotes: {
   todoApp: 'https://todo.yourdomain.com/assets/remoteEntry.js',
@@ -54,6 +58,7 @@ remotes: {
 ```
 
 **Benefits:**
+
 - Independent scaling
 - Separate CI/CD pipelines
 - Better performance
@@ -64,6 +69,7 @@ remotes: {
 #### Netlify
 
 Create `netlify.toml`:
+
 ```toml
 [[redirects]]
 from = "/shell/*"
@@ -88,6 +94,7 @@ publish = "."
 #### Vercel
 
 Create `vercel.json`:
+
 ```json
 {
   "builds": [
@@ -194,16 +201,18 @@ docker run -p 80:80 micro-frontend:latest
 ## 🔐 Security Considerations
 
 1. **CORS Headers**: Ensure proper CORS configuration
+
    ```nginx
    add_header Access-Control-Allow-Origin "*";
    add_header Access-Control-Allow-Methods "GET, OPTIONS";
    ```
 
 2. **Cache Control**: Set proper caching headers
+
    ```
    # Assets
    Cache-Control: public, immutable, max-age=31536000
-   
+
    # HTML/remoteEntry.js
    Cache-Control: public, must-revalidate, max-age=3600
    ```
@@ -239,10 +248,10 @@ docker run -p 80:80 micro-frontend:latest
 
 ```javascript
 // Add to shell app
-window.addEventListener('error', (event) => {
-  if (event.message.includes('Failed to fetch')) {
+window.addEventListener("error", (event) => {
+  if (event.message.includes("Failed to fetch")) {
     // Log module federation errors
-    console.error('Module loading failed:', event);
+    console.error("Module loading failed:", event);
     // Send to monitoring service
   }
 });
@@ -262,21 +271,21 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
       - uses: actions/checkout@v3
-      
+
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: '18'
-      
+          node-version: "18"
+
       - name: Install dependencies
         run: npm run install:all
-      
+
       - name: Build all apps
         run: npm run build:all
-      
+
       - name: Deploy to production
         run: |
           # Your deployment commands here
@@ -286,16 +295,19 @@ jobs:
 ## 🛠️ Troubleshooting Deployment
 
 ### Remote modules not loading
+
 - Check CORS headers on the server
 - Verify remote URLs are correct and accessible
 - Check browser console for specific errors
 
 ### Assets not found (404)
+
 - Ensure publicPath is correct in vite.config.js
 - Check that dist folders contain all files
 - Verify routing configuration
 
 ### Stale module versions
+
 - Clear browser cache (Ctrl+Shift+Delete)
 - Use cache busting in remote entry URLs
 - Set short TTL for remoteEntry.js

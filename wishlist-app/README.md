@@ -30,14 +30,15 @@ wishlist-app/
 ## Key Configuration
 
 In `vite.config.js`:
+
 ```javascript
 federation({
-  name: 'wishlistApp',
+  name: "wishlistApp",
   exposes: {
-    './App': './src/App.jsx'
+    "./App": "./src/App.jsx",
   },
-  shared: ['react', 'react-dom']
-})
+  shared: ["react", "react-dom"],
+});
 ```
 
 ## Running Standalone
@@ -51,8 +52,9 @@ npm run preview  # Preview production build
 ## As a Micro Frontend
 
 The shell app loads this via:
+
 ```javascript
-const WishlistApp = React.lazy(() => import('wishlistApp/App'))
+const WishlistApp = React.lazy(() => import("wishlistApp/App"));
 ```
 
 ## Component Props

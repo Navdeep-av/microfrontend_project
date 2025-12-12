@@ -28,14 +28,15 @@ todo-app/
 ## Key Configuration
 
 In `vite.config.js`:
+
 ```javascript
 federation({
-  name: 'todoApp',
+  name: "todoApp",
   exposes: {
-    './App': './src/App.jsx'
+    "./App": "./src/App.jsx",
   },
-  shared: ['react', 'react-dom']
-})
+  shared: ["react", "react-dom"],
+});
 ```
 
 ## Running Standalone
@@ -49,8 +50,9 @@ npm run preview  # Preview production build
 ## As a Micro Frontend
 
 The shell app loads this via:
+
 ```javascript
-const TodoApp = React.lazy(() => import('todoApp/App'))
+const TodoApp = React.lazy(() => import("todoApp/App"));
 ```
 
 ## Component Props

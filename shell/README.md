@@ -1,6 +1,7 @@
 # Shell App - Host Application
 
 The shell app is the main host application that loads and manages two micro frontends:
+
 - Todo App
 - Wishlist App
 
@@ -29,15 +30,16 @@ shell/
 ## Key Configuration
 
 In `vite.config.js`:
+
 ```javascript
 federation({
-  name: 'shell',
+  name: "shell",
   remotes: {
-    todoApp: 'http://localhost:5173/assets/remoteEntry.js',
-    wishlistApp: 'http://localhost:5174/assets/remoteEntry.js'
+    todoApp: "http://localhost:5173/assets/remoteEntry.js",
+    wishlistApp: "http://localhost:5174/assets/remoteEntry.js",
   },
-  shared: ['react', 'react-dom']
-})
+  shared: ["react", "react-dom"],
+});
 ```
 
 ## Running

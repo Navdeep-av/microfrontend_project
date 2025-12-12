@@ -87,7 +87,7 @@ Shell App Initialization
     shell/            todo-app/           wishlist-app/
     npm run dev       npm run dev          npm run dev
     localhost:5175    localhost:5173       localhost:5174
-    
+
     Loads:            Exposes:             Exposes:
     ├─ React          ├─ ./App (App.jsx)    ├─ ./App (App.jsx)
     ├─ todoApp        └─ Shared React       └─ Shared React

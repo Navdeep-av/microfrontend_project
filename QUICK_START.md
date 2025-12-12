@@ -3,22 +3,27 @@
 ## 🚀 Fast Setup (5 minutes)
 
 ### Step 1: Install Dependencies
+
 ```bash
 npm run install:all
 ```
 
 ### Step 2: Start All Applications
+
 Open a terminal in the project root and run:
+
 ```bash
 npm run dev
 ```
 
 This will start three development servers:
+
 - **Todo App**: http://localhost:5173
 - **Wishlist App**: http://localhost:5174
 - **Shell App**: http://localhost:5175 ← **Open this in your browser**
 
 ### Step 3: Enjoy!
+
 - Open http://localhost:5175 in your browser
 - Click the tabs to switch between Todo and Wishlist apps
 - The micro frontends load dynamically!
@@ -30,16 +35,19 @@ This will start three development servers:
 ### Option A: Open 3 Terminals
 
 **Terminal 1 - Todo App:**
+
 ```bash
 cd todo-app && npm run dev
 ```
 
 **Terminal 2 - Wishlist App:**
+
 ```bash
 cd wishlist-app && npm run dev
 ```
 
 **Terminal 3 - Shell App:**
+
 ```bash
 cd shell && npm run dev
 ```
@@ -47,6 +55,7 @@ cd shell && npm run dev
 Then visit: http://localhost:5175
 
 ### Option B: Run Sequentially
+
 ```bash
 cd todo-app && npm run dev &
 cd wishlist-app && npm run dev &
@@ -58,16 +67,19 @@ cd shell && npm run dev
 ## 📊 What Each App Does
 
 ### 🐚 Shell App (Port 5175) - The Main Host
+
 - Navigation interface
 - Loads Todo and Wishlist as micro frontends
 - Switches between apps via tabs
 
 ### ✓ Todo App (Port 5173) - Micro Frontend #1
+
 - Add, complete, and delete todos
 - View statistics (total, completed, pending)
 - Independent, fully functional app
 
 ### ⭐ Wishlist App (Port 5174) - Micro Frontend #2
+
 - Manage wishlist items with prices
 - Set priority levels (High, Medium, Low)
 - Calculate total wishlist price
@@ -99,6 +111,7 @@ npm run build:wishlist  # Build only wishlist app
 ## ❓ Troubleshooting
 
 ### Issue: "Cannot find module"
+
 ```bash
 # Solution: Reinstall dependencies
 rm -rf node_modules
@@ -106,12 +119,15 @@ npm run install:all
 ```
 
 ### Issue: Port already in use
+
 Each app uses a specific port (5173, 5174, 5175). If a port is busy:
+
 1. Kill the process using that port
 2. Or change the port in the app's `vite.config.js`
 3. Update the remote URL in `shell/vite.config.js` if you change ports
 
 ### Issue: "Failed to fetch module"
+
 Make sure all three dev servers are running before opening the shell app.
 
 ---
